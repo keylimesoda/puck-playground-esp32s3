@@ -1,0 +1,19 @@
+# ESP-IDF build & local outputs
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Host test binaries & transient output PNGs
+tests/out/
+tests/test_pinball_host
+tests/test_pinball_playtest
+*.o
+*.elf
+*.bin
+
+# Editor / OS junk
+.DS_Store
+*.swp
+*~
+.vscode/

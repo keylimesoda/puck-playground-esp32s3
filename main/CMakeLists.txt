@@ -1,0 +1,27 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "board.c"
+        "audio.c"
+        "gfx.c"
+        "app_marbles.c"
+        "app_liquid.c"
+        "app_sand.c"
+        "app_labyrinth.c"
+        "app_madness.c"
+        "app_visualizer.c"
+        "pinball/pb_physics.c"
+        "pinball/pb_rules.c"
+        "pinball/pb_music.c"
+        "pinball/pb_render.c"
+        "pinball/pb_app.c"
+    INCLUDE_DIRS "." "pinball"
+    REQUIRES
+        driver
+        esp_lcd
+        esp_timer
+        app_update
+        nvs_flash
+        esp_psram
+        esp_adc
+)
