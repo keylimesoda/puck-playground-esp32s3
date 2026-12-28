@@ -1,21 +1,17 @@
-# Puck Playground — 7-in-1 Arcade Pinball, Tilt Games & Physics Suite for ESP32-S3
-
-<p align="center">
-  <img src="https://img.shields.io/badge/MCU-ESP32--S3%20(Xtensa%20LX7%20240MHz)-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-S3" />
-  <img src="https://img.shields.io/badge/Board-Waveshare%20ESP32--S3--Touch--AMOLED--1.75C-0A66C2?style=for-the-badge" alt="Waveshare ESP32-S3-Touch-AMOLED-1.75C" />
-  <img src="https://img.shields.io/badge/Display-CO5300%20466%C3%97466%20Round%20AMOLED-111111?style=for-the-badge" alt="CO5300 466x466 AMOLED" />
-  <img src="https://img.shields.io/badge/Touch-CST9217%202--Finger%20Multi--Touch-2E7D32?style=for-the-badge" alt="CST9217 Multi-Touch" />
-  <img src="https://img.shields.io/badge/IMU-QMI8658%206--Axis%20Tilt%20%26%20Nudge-6A1B9A?style=for-the-badge" alt="QMI8658 IMU" />
-  <img src="https://img.shields.io/badge/Audio-ES8311%20DAC%20%2B%20ES7210%20Dual%20Mic-D84315?style=for-the-badge" alt="ES8311 + ES7210 Audio" />
-  <img src="https://img.shields.io/badge/Framework-ESP--IDF%20v5.5%20(C)-007ACC?style=for-the-badge" alt="ESP-IDF v5.5" />
-</p>
+# Puck Playground
 
 <p align="center">
   <img src="docs/media/clockwork_theatre_preview.gif" width="320" alt="The Clockwork Theatre Gameplay Preview" />
 </p>
 
 <p align="center">
-  A bare-metal C <strong>7-in-1 arcade &amp; physics suite</strong> built specifically for the circular 1.75" AMOLED <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75C</strong> — headlined by <strong><em>The Clockwork Theatre</em></strong> (a full-scale 512×840 scrolling arcade pinball machine with Williams/Bally <em>Italian Bottom</em> geometry, 720 Hz physics, 6 Illusion Acts, 4 Time Epochs, 4-ball Wizard Mode, Match Sequence &amp; 6-track FM synth), paired with <strong>Wooden BRIO Maze</strong>, <strong>Isometric Marble Madness</strong>, <strong>Marbles</strong>, <strong>Liquid</strong>, <strong>Falling Sand</strong>, and a live <strong>Dual-Mic Music Visualizer</strong>.
+  A bare-metal C <strong>7-in-1 arcade &amp; physics suite</strong> for the circular 1.75" AMOLED <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75C</strong> — headlined by <strong><em>The Clockwork Theatre</em></strong> (full 512&times;840 scrolling arcade pinball with Williams/Bally <em>Italian Bottom</em> geometry, 720 Hz physics, 6 Illusion Acts, 4 Time Epochs, 4-ball Wizard Mode &amp; 6-track FM synth) and a complete <strong>6-race <em>Marble Madness</em></strong> tribute, alongside <strong>Wooden BRIO Maze</strong>, <strong>Marbles</strong>, <strong>Liquid</strong>, <strong>Falling Sand</strong>, and a live <strong>Dual-Mic Music Visualizer</strong>.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ESP32--S3-240MHz-111111?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-S3" />
+  <img src="https://img.shields.io/badge/Waveshare-AMOLED--1.75C%20(CO5300)-111111?style=flat-square" alt="Waveshare 1.75C" />
+  <img src="https://img.shields.io/badge/ESP--IDF-v5.5%20(C)-111111?style=flat-square" alt="ESP-IDF v5.5" />
 </p>
 
 <p align="center">
