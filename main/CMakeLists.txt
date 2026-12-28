@@ -9,6 +9,7 @@ idf_component_register(
         "app_sand.c"
         "app_labyrinth.c"
         "app_madness.c"
+        "madness_music.c"
         "app_visualizer.c"
         "pinball/pb_physics.c"
         "pinball/pb_rules.c"

@@ -38,7 +38,25 @@ Press **`PWR`** (or double-tap / `BOOT`) to open the **Visual Radial App Launche
 | 4. Wooden BRIO Labyrinth | 5. Isometric Marble Madness | 6. Dual-Mic Music Visualizer |
 | :---: | :---: | :---: |
 | ![Wooden Maze](docs/media/mode_04_wooden_maze.png) | ![Marble Madness](docs/media/mode_05_marble_madness.png) | ![Music Visualizer](docs/media/mode_06_music_visualizer.png) |
-| Classic wooden tilt labyrinth with machined chrome ball bearing, multi-level courses, holes, brass goal cup & flat-zero calibration. | Isometric 3D tilted marble racing across 3 elevated courses with slopes, ramps, timer & procedural synth soundtrack. | Live 64-band logarithmic radial spectrum analyzer driven by the onboard **ES7210** dual microphones with floating peak-hold dots & dB readout. |
+| Classic wooden tilt labyrinth with machined chrome ball bearing, multi-level courses, holes, brass goal cup & flat-zero calibration. | Complete **6-race 1984 Atari tribute** (*Practice → Ultimate*) with Half-Pipe bonuses, Black Steelies, Munchers, Hammers, Waves, Catapults, Vacuums, Acid Birds, Disappearing Bridges & 6 Brad Fuller–inspired FM tracks. | Live 64-band logarithmic radial spectrum analyzer driven by the onboard **ES7210** dual microphones with floating peak-hold dots & dB readout. |
+
+---
+
+## 5. *Marble Madness* — Complete 6-Race 1984 Atari Tribute
+
+All **6 classic races** rebuilt from scratch in bare-metal C with 2:1 isometric projection, smooth QMI8658 tilt physics, authentic carryover clock rules (Practice time does *not* carry into Beginner), and **6 distinct real-time 4-voice FM + percussion tracks** (`madness_music.c`) with `<12s` hurry-up tempo acceleration:
+
+| 1. Practice Race | 2. Beginner Race | 3. Intermediate Race |
+| :---: | :---: | :---: |
+| ![Practice Race](docs/media/madness_01_practice.png) | ![Beginner Race](docs/media/madness_02_beginner.png) | ![Intermediate Race](docs/media/madness_03_intermediate.png) |
+| Wide emerald terraces, **Half-Pipe `+3K` / `+5K`** corner bonus pads, zigzag narrow pipe & turbo descent. | Steep S-ramps, patrolling **Black Steelies** (ram off edges for `+2000 KO`!), **Hopping Marble Munchers** (*"Stuffed Olives"*), and an ice chicane. | Forking acid chutes, animated **Rolling Floor Waves**, **Pounding Mechanical Hammers**, bubbling acid pools & helpful **Magic Wand (`+5s`)**. |
+
+| 4. Aerial Race | 5. Silly Race | 6. Ultimate Race |
+| :---: | :---: | :---: |
+| ![Aerial Race](docs/media/madness_04_aerial.png) | ![Silly Race](docs/media/madness_05_silly.png) | ![Ultimate Race](docs/media/madness_06_ultimate.png) |
+| Sky bridges, **2 Springboard Catapults** vaulting 3-tile chasms, **Swirling Vacuum Hoovers** & oscillating neon piston bumpers. | **Reversed slopes!** Hot-magenta **Square Steelie Rink**, sweeping **Acid Birds**, and a **Mischievous Magic Wand (`-5s`!)**. | Ice gauntlet, flashing **Disappearing Floor Bridges**, catapult chasm, Acid + Vacuum + Hammer citadel, rolling waves & Grand Goal. |
+
+- **Controls:** Tilt puck to roll (respects calibrated flat-zero), **double-tap** to jump to the next race anytime, or tap to advance after clearing a race.
 
 ---
 
@@ -171,6 +189,14 @@ docker run --rm --device=/dev/ttyACM0 \
 ## Automated Host Playtest & Screenshot Suite (Linux x86_64)
 
 ```bash
+# Run the Marble Madness 6-race verification suite (6/6 BFS paths, all 7 catapult
+# pad lanes, 6 distinct FM music tracks + hurry mode, and 6 race PNG renders)
+gcc -O2 -Wall -Wextra -DMADNESS_HOST_TEST \
+  -Itests/host_stubs -Imain \
+  tests/test_madness_playtest.c main/gfx.c \
+  main/app_madness.c main/madness_music.c -lm -lz -o /tmp/test_madness_playtest
+/tmp/test_madness_playtest
+
 # Run the full automated pinball verification suite (20 launches, 10-shot matrix,
 # Williams/Bally outlane & slingshot audit, 60-ball AI marathon, Match WIN/MISS, 6 music tracks)
 mkdir -p tests/out
