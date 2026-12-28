@@ -37,12 +37,14 @@ static bool s_launcher_open = false;
 static bool s_slot_hex_ok = false;
 static bool s_slot_gemini_ok = false;
 static bool s_slot_muse_ok = false;
+static bool s_slot_watch_ok = false;
 static int  s_launcher_pressed = -1;
 
 typedef enum {
     LACT_HEX = 0,
     LACT_GEMINI,
     LACT_MUSE,
+    LACT_WATCH,
     LACT_MODE_0,
     LACT_MODE_1,
     LACT_MODE_2,
@@ -62,10 +64,11 @@ typedef struct {
 } pill_t;
 
 static const pill_t kPills[LACT_COUNT] = {
-    // Top row: OTA firmware slots (ota_0=HEX, ota_2=GEMINI, ota_3=MUSE)
-    [LACT_HEX]    = { 80,  48,  96, 46, 18, "HEX",         "PET",            64, 210, 255},
-    [LACT_GEMINI] = {185,  48,  96, 46, 18, "GEMINI",      "LIVE AI",       176, 118, 255},
-    [LACT_MUSE]   = {290,  48,  96, 46, 18, "MUSE",        "AGENT",         255, 112,  52},
+    // Top row: OTA firmware slots (ota_0=HEX, ota_2=GEMINI, ota_3=MUSE, ota_4=WATCH)
+    [LACT_HEX]    = { 76,  52,  74, 44, 15, "HEX",         "PET",            64, 210, 255},
+    [LACT_GEMINI] = {156,  52,  74, 44, 15, "GEM",         "LIVE AI",       176, 118, 255},
+    [LACT_MUSE]   = {236,  52,  74, 44, 15, "MUSE",        "AGENT",         255, 112,  52},
+    [LACT_WATCH]  = {316,  52,  74, 44, 15, "WATCH",       "MOVADO",        232, 192,  84},
     // Middle grid: 7 Playground modes (3x2 + centered hero pill for Pinball)
     [LACT_MODE_0] = { 58, 110, 170, 46, 16, "MARBLES",     NULL,            255,  90, 118},
     [LACT_MODE_1] = {238, 110, 170, 46, 16, "LIQUID",      NULL,             56, 204, 255},
@@ -117,6 +120,7 @@ static void open_launcher(void) {
     s_slot_hex_ok = board_slot_is_valid(0);
     s_slot_gemini_ok = board_slot_is_valid(2);
     s_slot_muse_ok = board_slot_is_valid(3);
+    s_slot_watch_ok = board_slot_is_valid(4);
     s_launcher_open = true;
     s_launcher_pressed = -1;
     s_toast_t = 0.0f;
@@ -179,7 +183,7 @@ static void draw_launcher(uint16_t *fb) {
     gfx_draw_ring(fb, LCD_CX, LCD_CY, 227, 230, gfx_rgb(32, 40, 56));
     gfx_text_centered(fb, LCD_CX, 22, "LAUNCHER", 2, gfx_rgb(185, 205, 235));
 
-    // Top row: HEX (ota_0), GEMINI (ota_2), MUSE (ota_3)
+    // Top row: HEX (ota_0), GEMINI (ota_2), MUSE (ota_3), WATCH (ota_4)
     draw_pill(fb, &kPills[LACT_HEX],
               s_slot_hex_ok ? "PET" : "EMPTY",
               false, s_launcher_pressed == LACT_HEX, !s_slot_hex_ok);
@@ -189,6 +193,9 @@ static void draw_launcher(uint16_t *fb) {
     draw_pill(fb, &kPills[LACT_MUSE],
               s_slot_muse_ok ? "AGENT" : "EMPTY",
               false, s_launcher_pressed == LACT_MUSE, !s_slot_muse_ok);
+    draw_pill(fb, &kPills[LACT_WATCH],
+              s_slot_watch_ok ? "MOVADO" : "EMPTY",
+              false, s_launcher_pressed == LACT_WATCH, !s_slot_watch_ok);
 
     // Subtle divider between OTA slots and Playground modes
     gfx_fill_rect(fb, 96, 102, 274, 1, gfx_rgb(34, 42, 58));
@@ -352,6 +359,13 @@ static void playground_task(void *arg) {
                     if (s_slot_muse_ok) {
                         show_switching_splash("LOADING MUSE");
                         board_switch_to_slot(3);
+                    } else {
+                        audio_play_sfx(SFX_WALL, 0.7f, 0.45f);
+                    }
+                } else if (hit == LACT_WATCH) {
+                    if (s_slot_watch_ok) {
+                        show_switching_splash("LOADING WATCH");
+                        board_switch_to_slot(4);
                     } else {
                         audio_play_sfx(SFX_WALL, 0.7f, 0.45f);
                     }
